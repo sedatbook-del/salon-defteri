@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon Defteri</title>
+<meta name="apple-mobile-web-app-title" content="Salon Defteri">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0b0b0d;color:#f5f3ef;font:17px/1.5 -apple-system,system-ui,sans-serif;display:grid;place-items:center;padding:24px}
+.k{max-width:380px;width:100%;text-align:center}
+.k img{width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 1px #26262c}
+h1{font-size:30px;margin:18px 0 4px;letter-spacing:.02em}
+p{color:#a39f97;margin:0 0 22px}
+a.b{display:block;background:#ff6b1a;color:#0b0b0d;text-decoration:none;font-weight:700;border-radius:14px;padding:15px;font-size:18px}
+ol{text-align:left;background:#16161a;border:1px solid #26262c;border-radius:16px;padding:16px 16px 16px 36px;margin:22px 0 0;color:#d8d4cd;font-size:15px}
+ol b{color:#f5f3ef}
+#yon{display:none}
+</style>
+</head>
+<body>
+<div class="k">
+  <img src="ikon-512.png" alt="Salon Defteri logosu">
+  <h1>Salon Defteri</h1>
+  <div id="yon">
+    <p>Uygulama açılıyor…</p>
+  </div>
+  <div id="giris">
+    <p>Antrenman, beslenme ve kişisel koç</p>
+    <a class="b" id="ac" href="https://claude.ai/artifact/JupMKu5Y378WF14zg4EfD8">Uygulamayı aç</a>
+    <ol>
+      <li>Telefonuna eklemek için Safari'nin altındaki <b>Paylaş</b> düğmesine dokun.</li>
+      <li>Listeden <b>“Ana Ekrana Ekle”</b>yi seç, sonra <b>“Ekle”</b>ye dokun.</li>
+      <li>Ana ekranındaki Salon Defteri simgesine dokununca uygulama doğrudan açılır.</li>
+    </ol>
+  </div>
+</div>
+<script>
+{
+  const hedef = "https://claude.ai/artifact/JupMKu5Y378WF14zg4EfD8";
+  const q = new URLSearchParams(location.search);
+  if (q.get("ac") === "1") {
+    document.getElementById("giris").style.display = "none";
+    document.getElementById("yon").style.display = "block";
+    location.replace(hedef);
+  } else {
+    /* Ana ekrana eklenen adres ?ac=1 olsun: simgeden açılınca doğrudan uygulamaya geçer */
+    try { history.replaceState(null, "", location.pathname + "?ac=1"); } catch (e) {}
+  }
+}
+</script>
+</body>
+</html>
