@@ -1128,7 +1128,7 @@ $("#bkDown").onclick=async()=>{const m=$("#bkMsg");m.textContent="Yedek hazırla
  const data=JSON.stringify({uygulama:"Salon Defteri",tarih:new Date().toISOString(),veri:S,koc:CH,dosyalar,taslak:W||null}),fn="salon-defteri-yedek-"+dkey(new Date())+".json";
  try{const dl=downloadsCap||await window.claude?.use?.("downloads");if(!dl)throw 0;await dl.save({filename:fn,data});m.textContent=`Yedek indirildi (${S.sessions.length} antrenman, ${Object.keys(dosyalar).length} dosya). Dosyalar uygulamasında sakla.`}
  catch(e){try{await navigator.clipboard.writeText(data);m.textContent="İndirme açılamadı; yedek panoya kopyalandı, bir notun içine yapıştırıp saklayabilirsin."}catch(e2){m.textContent="Yedek indirilemedi."}}};
-async function doRestore(j,msg){const v=j.veri;S=Object.assign(S,v);if(Array.isArray(j.koc))CH=j.koc;if(j.taslak&&j.taslak.ex&&(!W||(j.taslak.upd||0)>(W.upd||0))){W=j.taslak;saveDraft()}
+async function doRestore(j,msg){const v=j.veri;S=Object.assign(S,v);if(Array.isArray(j.koc))CH=j.koc;if(j.taslak&&j.taslak.ex&&(!W||!W.ex.some(e=>e.sets.some(x=>x.ok))||(j.taslak.upd||0)>(W.upd||0))){W=j.taslak;saveDraft()}
  if(j.dosyalar&&Object.keys(j.dosyalar).length){const map={};let n=0,tot=Object.keys(j.dosyalar).length;
   for(const[id,du]of Object.entries(j.dosyalar)){try{if(msg)msg.textContent=`Fotoğraf ve raporlar yükleniyor… ${++n}/${tot}`;const bl=await (await fetch(du)).blob();
    if(window.SD_PUT){await window.SD_PUT(id,bl);map[id]=id}else if(assets){const u=await assets.upload(bl,{type:bl.type});map[id]=u.id}}catch(e){}}
